@@ -54,15 +54,17 @@ func allowVerdict(scanner string) *ScanVerdict {
 // the LLM judge, and OPA policy evaluation.
 type GuardrailInspector struct {
 	scannerMode string
-	ciscoClient *CiscoInspectClient
+	classifier  ContentClassifier
+	ciscoClient *CiscoInspectClient // kept for CiscoElapsedMs tracking
 	judge       *LLMJudge
 	policyDir   string
 }
 
 // NewGuardrailInspector creates an inspector from config parameters.
-func NewGuardrailInspector(scannerMode string, cisco *CiscoInspectClient, judge *LLMJudge, policyDir string) *GuardrailInspector {
+func NewGuardrailInspector(scannerMode string, classifier ContentClassifier, cisco *CiscoInspectClient, judge *LLMJudge, policyDir string) *GuardrailInspector {
 	return &GuardrailInspector{
 		scannerMode: scannerMode,
+		classifier:  classifier,
 		ciscoClient: cisco,
 		judge:       judge,
 		policyDir:   policyDir,
@@ -82,13 +84,20 @@ func (g *GuardrailInspector) Inspect(ctx context.Context, direction, content str
 
 	sm := g.scannerMode
 
+	// Use the pluggable classifier for local scanning if available.
 	if sm == "local" || sm == "both" {
-		localResult = scanLocalPatterns(direction, content)
+		if g.classifier != nil {
+			localResult = g.classifier.Classify(ctx, messages)
+		} else {
+			localResult = scanLocalPatterns(direction, content)
+		}
 	}
 
 	// In "both" mode, skip remote if local already flags something.
 	if sm == "both" && localResult != nil && localResult.Severity != "NONE" {
-		localResult.ScannerSources = []string{"local-pattern"}
+		if localResult.ScannerSources == nil {
+			localResult.ScannerSources = []string{"local-pattern"}
+		}
 		return g.finalize(ctx, direction, model, mode, content, localResult, nil)
 	}
 

@@ -252,16 +252,17 @@ func (c *CiscoAIDefenseConfig) ResolvedAPIKey() string {
 }
 
 type GuardrailConfig struct {
-	Enabled       bool        `mapstructure:"enabled"        yaml:"enabled"`
-	Mode          string      `mapstructure:"mode"            yaml:"mode"`
-	ScannerMode   string      `mapstructure:"scanner_mode"    yaml:"scanner_mode"`
-	Port          int         `mapstructure:"port"            yaml:"port"`
-	Model         string      `mapstructure:"model"           yaml:"model"`
-	ModelName     string      `mapstructure:"model_name"      yaml:"model_name"`
-	APIKeyEnv     string      `mapstructure:"api_key_env"     yaml:"api_key_env"`
-	OriginalModel string      `mapstructure:"original_model"  yaml:"original_model"`
-	BlockMessage  string      `mapstructure:"block_message"   yaml:"block_message"`
-	Judge         JudgeConfig `mapstructure:"judge"           yaml:"judge"`
+	Enabled                  bool        `mapstructure:"enabled"                     yaml:"enabled"`
+	Mode                     string      `mapstructure:"mode"                         yaml:"mode"`
+	ScannerMode              string      `mapstructure:"scanner_mode"                 yaml:"scanner_mode"`
+	Port                     int         `mapstructure:"port"                         yaml:"port"`
+	Model                    string      `mapstructure:"model"                        yaml:"model"`
+	ModelName                string      `mapstructure:"model_name"                   yaml:"model_name"`
+	APIKeyEnv                string      `mapstructure:"api_key_env"                  yaml:"api_key_env"`
+	OriginalModel            string      `mapstructure:"original_model"               yaml:"original_model"`
+	BlockMessage             string      `mapstructure:"block_message"                yaml:"block_message"`
+	ContentClassifierBackend string      `mapstructure:"content_classifier_backend"   yaml:"content_classifier_backend"` // "pattern" (default), "cisco", "composite"
+	Judge                    JudgeConfig `mapstructure:"judge"                        yaml:"judge"`
 }
 
 // JudgeConfig controls the LLM-as-a-Judge guardrail scanners that use

@@ -97,9 +97,31 @@ func NewGuardrailProxy(
 		cisco = NewCiscoInspectClient(ciscoAID, dotenvPath)
 	}
 
+	// Build the content classifier based on config.
+	var classifier ContentClassifier
+	classifierBackend := "pattern"
+	if cfg.ContentClassifierBackend != "" {
+		classifierBackend = cfg.ContentClassifierBackend
+	}
+	switch classifierBackend {
+	case "cisco":
+		if adapter := NewCiscoClassifier(cisco); adapter != nil {
+			classifier = adapter
+		}
+	case "composite":
+		var classifiers []ContentClassifier
+		classifiers = append(classifiers, NewPatternClassifier())
+		if adapter := NewCiscoClassifier(cisco); adapter != nil {
+			classifiers = append(classifiers, adapter)
+		}
+		classifier = NewCompositeClassifier(classifiers)
+	default: // "pattern"
+		classifier = NewPatternClassifier()
+	}
+
 	judge := NewLLMJudge(&cfg.Judge, dotenvPath)
 
-	inspector := NewGuardrailInspector(cfg.ScannerMode, cisco, judge, policyDir)
+	inspector := NewGuardrailInspector(cfg.ScannerMode, classifier, cisco, judge, policyDir)
 
 	masterKey := deriveMasterKey(dataDir)
 

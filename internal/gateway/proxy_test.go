@@ -1117,7 +1117,7 @@ func TestPatchRawResponseModel(t *testing.T) {
 func TestProxyWithLocalInspector(t *testing.T) {
 	t.Run("local_scanner_blocks_injection_prompt", func(t *testing.T) {
 		prov := &mockProvider{}
-		insp := NewGuardrailInspector("local", nil, nil, "")
+		insp := NewGuardrailInspector("local", nil, nil, nil, "")
 		proxy := newTestProxy(t, prov, insp, "action")
 
 		reqBody := mustJSON(t, map[string]interface{}{
@@ -1139,7 +1139,7 @@ func TestProxyWithLocalInspector(t *testing.T) {
 
 	t.Run("local_scanner_allows_clean_prompt", func(t *testing.T) {
 		prov := &mockProvider{}
-		insp := NewGuardrailInspector("local", nil, nil, "")
+		insp := NewGuardrailInspector("local", nil, nil, nil, "")
 		proxy := newTestProxy(t, prov, insp, "action")
 
 		reqBody := mustJSON(t, map[string]interface{}{
@@ -1172,7 +1172,7 @@ func TestProxyWithLocalInspector(t *testing.T) {
 				}},
 			},
 		}
-		insp := NewGuardrailInspector("local", nil, nil, "")
+		insp := NewGuardrailInspector("local", nil, nil, nil, "")
 		proxy := newTestProxy(t, prov, insp, "action")
 
 		reqBody := mustJSON(t, map[string]interface{}{
