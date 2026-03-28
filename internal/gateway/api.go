@@ -775,7 +775,22 @@ func (a *APIServer) handleSkillScan(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	ss := scanner.NewSkillScanner(a.scannerCfg.Scanners.SkillScanner, a.scannerCfg.InspectLLM, a.scannerCfg.CiscoAIDefense)
+	var ss scanner.Scanner
+	backend := a.scannerCfg.Scanners.SkillScanner.Backend
+	if backend == "" {
+		backend = "open"
+	}
+	switch backend {
+	case "cisco":
+		ss = scanner.NewSkillScanner(a.scannerCfg.Scanners.SkillScanner, a.scannerCfg.InspectLLM, a.scannerCfg.CiscoAIDefense)
+	case "both":
+		ss = scanner.NewMultiScanner(
+			scanner.NewOpenSkillScanner(a.scannerCfg.Scanners.CodeGuard),
+			scanner.NewSkillScanner(a.scannerCfg.Scanners.SkillScanner, a.scannerCfg.InspectLLM, a.scannerCfg.CiscoAIDefense),
+		)
+	default:
+		ss = scanner.NewOpenSkillScanner(a.scannerCfg.Scanners.CodeGuard)
+	}
 
 	ctx, cancel := context.WithTimeout(r.Context(), 120*time.Second)
 	defer cancel()

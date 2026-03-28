@@ -519,7 +519,21 @@ func toVerdict(s string) Verdict {
 func (w *InstallWatcher) scannerFor(evt InstallEvent) scanner.Scanner {
 	switch evt.Type {
 	case InstallSkill:
-		return scanner.NewSkillScanner(w.cfg.Scanners.SkillScanner, w.cfg.InspectLLM, w.cfg.CiscoAIDefense)
+		backend := w.cfg.Scanners.SkillScanner.Backend
+		if backend == "" {
+			backend = "open"
+		}
+		switch backend {
+		case "cisco":
+			return scanner.NewSkillScanner(w.cfg.Scanners.SkillScanner, w.cfg.InspectLLM, w.cfg.CiscoAIDefense)
+		case "both":
+			return scanner.NewMultiScanner(
+				scanner.NewOpenSkillScanner(w.cfg.Scanners.CodeGuard),
+				scanner.NewSkillScanner(w.cfg.Scanners.SkillScanner, w.cfg.InspectLLM, w.cfg.CiscoAIDefense),
+			)
+		default: // "open"
+			return scanner.NewOpenSkillScanner(w.cfg.Scanners.CodeGuard)
+		}
 	case InstallMCP:
 		return scanner.NewMCPScanner(w.cfg.Scanners.MCPScanner, w.cfg.InspectLLM, w.cfg.CiscoAIDefense)
 

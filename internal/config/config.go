@@ -172,6 +172,7 @@ func (c *InspectLLMConfig) ResolvedAPIKey() string {
 
 type SkillScannerConfig struct {
 	Binary           string `mapstructure:"binary"                 yaml:"binary"`
+	Backend          string `mapstructure:"backend"                yaml:"backend"` // "open" (default), "cisco", "both"
 	UseLLM           bool   `mapstructure:"use_llm"                yaml:"use_llm"`
 	UseBehavioral    bool   `mapstructure:"use_behavioral"         yaml:"use_behavioral"`
 	EnableMeta       bool   `mapstructure:"enable_meta"            yaml:"enable_meta"`
