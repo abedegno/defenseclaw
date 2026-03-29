@@ -201,6 +201,7 @@ type MCPScannerConfig struct {
 	ScanPrompts      bool   `mapstructure:"scan_prompts"      yaml:"scan_prompts"`
 	ScanResources    bool   `mapstructure:"scan_resources"    yaml:"scan_resources"`
 	ScanInstructions bool   `mapstructure:"scan_instructions" yaml:"scan_instructions"`
+	Backend          string `mapstructure:"backend"           yaml:"backend"` // "open" (default), "cisco", "both"
 }
 
 type ScannersConfig struct {

@@ -521,7 +521,21 @@ func (w *InstallWatcher) scannerFor(evt InstallEvent) scanner.Scanner {
 	case InstallSkill:
 		return scanner.NewSkillScanner(w.cfg.Scanners.SkillScanner, w.cfg.InspectLLM, w.cfg.CiscoAIDefense)
 	case InstallMCP:
-		return scanner.NewMCPScanner(w.cfg.Scanners.MCPScanner, w.cfg.InspectLLM, w.cfg.CiscoAIDefense)
+		backend := w.cfg.Scanners.MCPScanner.Backend
+		if backend == "" {
+			backend = "open"
+		}
+		switch backend {
+		case "cisco":
+			return scanner.NewMCPScanner(w.cfg.Scanners.MCPScanner, w.cfg.InspectLLM, w.cfg.CiscoAIDefense)
+		case "both":
+			return scanner.NewMultiScanner(
+				scanner.NewOpenMCPScanner(w.cfg.Scanners.CodeGuard),
+				scanner.NewMCPScanner(w.cfg.Scanners.MCPScanner, w.cfg.InspectLLM, w.cfg.CiscoAIDefense),
+			)
+		default:
+			return scanner.NewOpenMCPScanner(w.cfg.Scanners.CodeGuard)
+		}
 
 	case InstallPlugin:
 		return scanner.NewPluginScanner(w.cfg.Scanners.PluginScanner)

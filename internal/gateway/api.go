@@ -827,7 +827,22 @@ func (a *APIServer) handleMCPScan(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	ms := scanner.NewMCPScanner(a.scannerCfg.Scanners.MCPScanner, a.scannerCfg.InspectLLM, a.scannerCfg.CiscoAIDefense)
+	var ms scanner.Scanner
+	mcpBackend := a.scannerCfg.Scanners.MCPScanner.Backend
+	if mcpBackend == "" {
+		mcpBackend = "open"
+	}
+	switch mcpBackend {
+	case "cisco":
+		ms = scanner.NewMCPScanner(a.scannerCfg.Scanners.MCPScanner, a.scannerCfg.InspectLLM, a.scannerCfg.CiscoAIDefense)
+	case "both":
+		ms = scanner.NewMultiScanner(
+			scanner.NewOpenMCPScanner(a.scannerCfg.Scanners.CodeGuard),
+			scanner.NewMCPScanner(a.scannerCfg.Scanners.MCPScanner, a.scannerCfg.InspectLLM, a.scannerCfg.CiscoAIDefense),
+		)
+	default:
+		ms = scanner.NewOpenMCPScanner(a.scannerCfg.Scanners.CodeGuard)
+	}
 
 	ctx, cancel := context.WithTimeout(r.Context(), 120*time.Second)
 	defer cancel()
