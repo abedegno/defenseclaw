@@ -625,6 +625,12 @@ func setDefaults(dataDir string) {
 	viper.SetDefault("otel.batch.scheduled_delay_ms", 5000)
 	viper.SetDefault("otel.batch.max_queue_size", 2048)
 
+	// Backend selection defaults — open-source backends require no commercial dependencies.
+	viper.SetDefault("content_classifier.backend", "pattern")
+	viper.SetDefault("scanners.skill_scanner.backend", "open")
+	viper.SetDefault("scanners.mcp_scanner.backend", "open")
+	viper.SetDefault("sandbox.backend", "openshell")
+
 	_ = viper.BindEnv("otel.enabled", "DEFENSECLAW_OTEL_ENABLED")
 	_ = viper.BindEnv("otel.endpoint", "DEFENSECLAW_OTEL_ENDPOINT")
 	_ = viper.BindEnv("otel.protocol", "DEFENSECLAW_OTEL_PROTOCOL")

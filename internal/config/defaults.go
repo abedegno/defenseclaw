@@ -67,6 +67,15 @@ func DetectEnvironment() Environment {
 	return EnvLinux
 }
 
+// Default backend values for open-source operation.
+// These are registered via viper.SetDefault in setDefaults (config.go).
+// Changing a backend here requires a corresponding viper.SetDefault update.
+//
+//   content_classifier.backend  = "pattern"   (built-in regex classifier)
+//   scanners.skill_scanner.backend = "open"   (open-source scanner; "cisco" or "both" for Cisco AI Defense)
+//   scanners.mcp_scanner.backend   = "open"   (open-source scanner; "cisco" or "both" for Cisco AI Defense)
+//   sandbox.backend             = "openshell" (NVIDIA OpenShell; gracefully skipped on macOS)
+
 // DefaultSkillWatchPaths returns skill directories for the default claw mode.
 // Prefer SkillDirsForMode when a config is available.
 func DefaultSkillWatchPaths() []string {
