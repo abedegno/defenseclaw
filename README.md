@@ -59,7 +59,7 @@ Large language model agents — like those built on [OpenClaw](https://github.co
 
 ### Skill, MCP, and Plugin Scanning
 
-DefenseClaw scans every skill, MCP server, and plugin **before** it is allowed to run. The CLI wraps [Cisco AI Defense](https://www.cisco.com/site/us/en/products/security/ai-defense/index.html) scanners (`skill-scanner`, `mcp-scanner`) and an AI bill-of-materials generator (`aibom`) to produce a unified `ScanResult` with severity-ranked findings. Scan results feed into the admission gate — HIGH/CRITICAL findings auto-block the component, MEDIUM/LOW findings install with a warning, and clean components pass through. All outcomes are logged to the SQLite audit store and forwarded to SIEM.
+DefenseClaw scans every skill, MCP server, and plugin **before** it is allowed to run. It provides open-source security scanning out of the box, with optional integration with [Cisco AI Defense](https://www.cisco.com/site/us/en/products/security/ai-defense/index.html) scanners (`skill-scanner`, `mcp-scanner`) for additional coverage. An AI bill-of-materials generator (`aibom`) produces a unified `ScanResult` with severity-ranked findings. Scan results feed into the admission gate — HIGH/CRITICAL findings auto-block the component, MEDIUM/LOW findings install with a warning, and clean components pass through. All outcomes are logged to the SQLite audit store and forwarded to SIEM.
 
 ```bash
 defenseclaw skill scan web-search        # scan a skill by name
@@ -330,6 +330,7 @@ make ts-test        # TypeScript plugin tests
 | [LLM Guardrail](docs/GUARDRAIL.md) | Guardrail data flow and configuration |
 | [Guardrail Quick Start](docs/GUARDRAIL_QUICKSTART.md) | Set up and test the LLM guardrail |
 | [OpenTelemetry](docs/OTEL.md) | OTEL signal spec and Splunk mapping |
+| [Elastic Observability](docs/ELASTIC.md) | Send telemetry to Elastic Cloud / Elasticsearch |
 | [Config Reference](docs/CONFIG_FILES.md) | Config files and environment variables |
 | [Contributing](docs/CONTRIBUTING.md) | Contribution guidelines |
 

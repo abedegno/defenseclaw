@@ -79,8 +79,19 @@ This section covers building DefenseClaw from the repository.
 | Node.js / npm | 18+ | `node --version` | [nodejs.org](https://nodejs.org) or `brew install node` |
 | Git | any | `git --version` | System package manager |
 
-Python 3.11+ is recommended if you need the MCP scanner
-(`cisco-ai-mcp-scanner` has a `python_version >= "3.11"` gate).
+Python 3.11+ is recommended if you need the optional Cisco AI Defense MCP scanner
+(`cisco-ai-mcp-scanner` has a `python_version >= "3.11"` gate). The built-in
+open-source scanners work with Python 3.10+.
+
+## Optional: Cisco AI Defense Scanners
+
+DefenseClaw includes open-source scanners by default. For additional
+coverage, you can optionally install the Cisco AI Defense scanners:
+
+    uv pip install cisco-ai-skill-scanner
+    uv tool install cisco-ai-mcp-scanner
+
+Then set `scanners.skill_scanner.backend: cisco` (or `both`) in your config.
 
 ### Clone and Build Everything
 
@@ -568,11 +579,6 @@ If `defenseclaw status` shows scanners as "not found":
 ```bash
 # Re-run init to install them
 defenseclaw init
-
-# Or install manually
-uv tool install cisco-ai-skill-scanner
-uv tool install --python 3.13 cisco-ai-mcp-scanner
-uv tool install --python 3.13 cisco-aibom
 ```
 
 Make sure `uv` tool binaries are on your PATH:
