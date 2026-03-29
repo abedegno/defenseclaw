@@ -51,6 +51,7 @@ type Config struct {
 	CiscoAIDefense CiscoAIDefenseConfig  `mapstructure:"cisco_ai_defense" yaml:"cisco_ai_defense"`
 	Scanners       ScannersConfig        `mapstructure:"scanners"         yaml:"scanners"`
 	OpenShell      OpenShellConfig       `mapstructure:"openshell"        yaml:"openshell"`
+	Sandbox        SandboxConfig         `mapstructure:"sandbox"          yaml:"sandbox"`
 	Watch          WatchConfig           `mapstructure:"watch"            yaml:"watch"`
 	Firewall       FirewallConfig        `mapstructure:"firewall"         yaml:"firewall"`
 	Guardrail      GuardrailConfig       `mapstructure:"guardrail"        yaml:"guardrail"`
@@ -213,6 +214,14 @@ type ScannersConfig struct {
 type OpenShellConfig struct {
 	Binary    string `mapstructure:"binary"     yaml:"binary"`
 	PolicyDir string `mapstructure:"policy_dir" yaml:"policy_dir"`
+}
+
+// SandboxConfig selects the sandbox backend and holds per-backend settings.
+// Backend "openshell" (default) uses the OpenShell runtime.
+// Backend "noop" disables runtime enforcement (graceful degradation).
+type SandboxConfig struct {
+	Backend   string          `mapstructure:"backend"    yaml:"backend"`
+	OpenShell OpenShellConfig `mapstructure:"openshell"  yaml:"openshell"`
 }
 
 type GatewayWatcherSkillConfig struct {
@@ -507,6 +516,9 @@ func setDefaults(dataDir string) {
 	viper.SetDefault("scanners.codeguard", filepath.Join(dataDir, "codeguard-rules"))
 	viper.SetDefault("openshell.binary", "openshell")
 	viper.SetDefault("openshell.policy_dir", "/etc/openshell/policies")
+	viper.SetDefault("sandbox.backend", "openshell")
+	viper.SetDefault("sandbox.openshell.binary", "openshell")
+	viper.SetDefault("sandbox.openshell.policy_dir", "/etc/openshell/policies")
 
 	viper.SetDefault("watch.debounce_ms", 500)
 	viper.SetDefault("watch.auto_block", true)

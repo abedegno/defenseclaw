@@ -23,10 +23,10 @@ import (
 )
 
 type MCPEnforcer struct {
-	shell *sandbox.OpenShell
+	shell sandbox.Sandbox
 }
 
-func NewMCPEnforcer(shell *sandbox.OpenShell) *MCPEnforcer {
+func NewMCPEnforcer(shell sandbox.Sandbox) *MCPEnforcer {
 	return &MCPEnforcer{shell: shell}
 }
 

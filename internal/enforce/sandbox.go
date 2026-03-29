@@ -21,10 +21,10 @@ import (
 )
 
 type SandboxPolicy struct {
-	shell *sandbox.OpenShell
+	shell sandbox.Sandbox
 }
 
-func NewSandboxPolicy(shell *sandbox.OpenShell) *SandboxPolicy {
+func NewSandboxPolicy(shell sandbox.Sandbox) *SandboxPolicy {
 	return &SandboxPolicy{shell: shell}
 }
 

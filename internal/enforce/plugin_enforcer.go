@@ -26,10 +26,10 @@ import (
 
 type PluginEnforcer struct {
 	quarantineDir string
-	shell         *sandbox.OpenShell
+	shell         sandbox.Sandbox
 }
 
-func NewPluginEnforcer(quarantineDir string, shell *sandbox.OpenShell) *PluginEnforcer {
+func NewPluginEnforcer(quarantineDir string, shell sandbox.Sandbox) *PluginEnforcer {
 	return &PluginEnforcer{quarantineDir: quarantineDir, shell: shell}
 }
 

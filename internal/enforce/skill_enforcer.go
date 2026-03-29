@@ -28,10 +28,10 @@ import (
 
 type SkillEnforcer struct {
 	quarantineDir string
-	shell         *sandbox.OpenShell
+	shell         sandbox.Sandbox
 }
 
-func NewSkillEnforcer(quarantineDir string, shell *sandbox.OpenShell) *SkillEnforcer {
+func NewSkillEnforcer(quarantineDir string, shell sandbox.Sandbox) *SkillEnforcer {
 	return &SkillEnforcer{quarantineDir: quarantineDir, shell: shell}
 }
 

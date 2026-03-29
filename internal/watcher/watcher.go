@@ -88,7 +88,7 @@ type InstallWatcher struct {
 	pluginDirs []string
 	store      *audit.Store
 	logger     *audit.Logger
-	shell      *sandbox.OpenShell
+	shell      sandbox.Sandbox
 	opa        *policy.Engine
 	otel       *telemetry.Provider
 	debounce   time.Duration
@@ -101,7 +101,7 @@ type InstallWatcher struct {
 // New creates an InstallWatcher. The opa parameter may be nil to fall back
 // to the built-in Go admission logic. The otel parameter may be nil when
 // telemetry is disabled.
-func New(cfg *config.Config, skillDirs, pluginDirs []string, store *audit.Store, logger *audit.Logger, shell *sandbox.OpenShell, opa *policy.Engine, otel *telemetry.Provider, onAdmit OnAdmission) *InstallWatcher {
+func New(cfg *config.Config, skillDirs, pluginDirs []string, store *audit.Store, logger *audit.Logger, shell sandbox.Sandbox, opa *policy.Engine, otel *telemetry.Provider, onAdmit OnAdmission) *InstallWatcher {
 	debounce := time.Duration(cfg.Watch.DebounceMs) * time.Millisecond
 	if debounce <= 0 {
 		debounce = 500 * time.Millisecond
