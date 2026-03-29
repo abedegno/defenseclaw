@@ -39,6 +39,8 @@ func NewWithFallback(binaryPath, policyDir, fallbackDir string) *OpenShell {
 	return &OpenShell{BinaryPath: binaryPath, PolicyDir: policyDir, FallbackDir: fallbackDir}
 }
 
+func (o *OpenShell) Name() string { return "openshell" }
+
 func (o *OpenShell) IsAvailable() bool {
 	_, err := exec.LookPath(o.BinaryPath)
 	return err == nil
